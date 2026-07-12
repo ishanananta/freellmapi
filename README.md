@@ -206,6 +206,10 @@ Works with `stream=True` as well — you'll get `delta.tool_calls` chunks follow
 
 Every response carries an `X-Routed-Via: <platform>/<model>` header so you can see which provider actually served each call. If a request fell over between providers, you'll also see `X-Fallback-Attempts: N`.
 
+## Example app: algorithmic trading dashboard
+
+[`trading/`](./trading) is a standalone Python app built on top of this server — a strategy engine, `backtrader` backtester, pluggable NSE/BSE market data (yfinance / Zerodha Kite / Upstox), a broker execution layer that defaults to safe paper trading, and a Streamlit dashboard. It calls this server's `/v1/chat/completions` endpoint for AI commentary on backtests and options payoffs. See [`trading/README.md`](./trading/README.md) for setup.
+
 ## Screenshots
 
 ### Keys

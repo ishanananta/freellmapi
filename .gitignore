@@ -12,3 +12,9 @@ server/data/
 # Personal deployment scripts (contain keys/credentials — kept local)
 deploy-pi.sh
 update-hermes.sh
+
+# Python (trading/)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
