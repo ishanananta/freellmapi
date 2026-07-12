@@ -23,6 +23,13 @@ workspace and has its own virtualenv/dependencies.
   implementations of well-known techniques (moving average crossover, RSI
   mean reversion, breakout, options spreads, etc.) — validate thoroughly in
   backtest and paper mode before risking real capital.
+- The "Start bot" button runs `LiveTrader` in a background thread tied to
+  your browser tab's Streamlit session. If you close or refresh the tab
+  without clicking **Stop bot** first, that thread keeps polling and
+  trading in the background with no UI left to stop it (it only dies when
+  the Streamlit server process itself is restarted). Always stop the bot
+  from the same tab you started it in, and prefer running one browser tab
+  against the app at a time when `BROKER` is `kite`/`upstox`.
 
 ## Setup
 

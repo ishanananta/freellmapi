@@ -1,8 +1,16 @@
+import sys
 import threading
 from datetime import date, timedelta
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+# Streamlit puts this script's own directory on sys.path, not the repo root,
+# so the `trading.*` absolute imports below need the parent dir added
+# explicitly — otherwise `streamlit run app.py` fails with ModuleNotFoundError
+# regardless of the caller's cwd.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from trading.ai.commentary import AICommentary
 from trading.backtest.runner import run_backtest
